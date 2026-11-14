@@ -77,7 +77,7 @@
 <!-- ================= HERO ================= -->
 <section class="relative pt-32 pb-20 overflow-hidden">
   <div class="scanlines absolute inset-0 pointer-events-none"></div>
-  <div class="max-w-6xl mx-auto px-5 grid lg:grid-cols-[1.25fr_1fr] gap-12 items-center relative">
+  <div class="max-w-6xl mx-auto px-5 relative">
     <div>
       <p class="font-mono text-sm text-scan mb-4">Unity · C# · Sistem Tasarımı</p>
       <h1 class="font-display font-bold text-5xl sm:text-6xl leading-[1.02] tracking-tight">Tolgahan Ay</h1>
@@ -98,24 +98,6 @@
       </div>
     </div>
 
-    <!-- Hero'nun akılda kalan anı: Project PM535-T'nin core loop'undan küçük bir "dosya" demosu -->
-    <aside class="relative bg-obs-900 border border-obs-700 rounded-sm p-5 overflow-hidden" aria-label="Project PM535-T mini demo">
-      <div class="scan-line"></div>
-      <div class="flex justify-between font-mono text-xs text-mute mb-4"><span>PM535-T · SINIR LABORATUVARI</span><span id="d-id">DOSYA #0417</span></div>
-      <dl class="grid grid-cols-2 gap-y-2 text-sm">
-        <dt class="text-mute">Başvuran</dt><dd id="d-name">M. Kaya, 34</dd>
-        <dt class="text-mute">Kan testi</dt><dd id="d-blood" class="text-scan">Negatif</dd>
-        <dt class="text-mute">İdrar testi</dt><dd id="d-urine" class="text-plague">Kahverengi, kanlı</dd>
-        <dt class="text-mute">Nabız</dt><dd id="d-pulse">Düzensiz</dd>
-        <dt class="text-mute">Test hakkı</dt><dd id="d-quota">2 / 3</dd>
-      </dl>
-      <p id="d-note" class="mt-4 text-sm text-mute border-t border-obs-700 pt-3">Genelge 12: “Kanda iz yoksa kabul edilir.” Tek test yeterli mi?</p>
-      <div class="mt-4 grid grid-cols-2 gap-3">
-        <button data-act="ok" class="py-2 border border-scan text-scan font-display hover:bg-scan/10">Onayla</button>
-        <button data-act="no" class="py-2 border border-plague text-plague font-display hover:bg-plague/10">Reddet</button>
-      </div>
-      <p id="d-result" class="mt-3 text-xs font-mono text-mute min-h-[1rem]" aria-live="polite"></p>
-    </aside>
   </div>
 </section>
 
@@ -124,7 +106,7 @@
   <div class="max-w-6xl mx-auto px-5 grid lg:grid-cols-[1.3fr_1fr] gap-10 items-center">
     <!-- Teaser videosu: assets/latent-paralysis-teaser.mp4 -->
     <div class="vid-box relative aspect-video bg-obs-950 border border-obs-700">
-      <video id="sp-video" muted loop playsinline preload="none" data-src="assets/latent-paralysis-teaser.mp4" class="w-full h-full object-cover" aria-label="Project PM535-T teaser"></video>
+      <video id="sp-video" muted loop playsinline preload="none" data-src="assets/latent-paralysis-teaser.mp4" class="w-full h-full object-cover" aria-label="Project PO535-T teaser"></video>
       <p class="fb absolute inset-0 place-items-center text-mute text-sm font-mono text-center p-4">assets/latent-paralysis-teaser.mp4 bekleniyor</p>
       <button id="sp-fs" class="absolute bottom-3 right-3 inline-flex items-center gap-2 bg-obs-950/80 border border-obs-700 px-3 py-1.5 text-sm hover:border-mute"><i data-lucide="maximize" class="w-4 h-4"></i>Tam ekran</button>
     </div>
@@ -133,9 +115,9 @@
       <span class="inline-flex items-center gap-2 px-3 py-1 border border-plague text-plague text-sm font-display">
         <span class="w-2 h-2 rounded-full bg-plague"></span>In Development — Release: 4 Months
       </span>
-      <h2 class="font-display text-4xl sm:text-5xl font-bold mt-5">Project PM535-T</h2>
-      <p class="text-mute mt-1 font-mono text-sm">Geçici ad · Petrium Studio</p>
-      <p class="mt-4 text-lg leading-relaxed">2D point-and-click tıbbi ve dedektiflik simülasyonu. Sınır karantina bölgesindeki laboratuvarda tarama doktorusun: belgeleri, tıbbi geçmişleri ve test sonuçlarını inceleyip kimin araştırma bölgesine gireceğine karar verirsin.</p>
+      <h2 class="font-display text-4xl sm:text-5xl font-bold mt-5">Project PO535-T</h2>
+      <p class="text-mute mt-1 font-mono text-sm">Geçici ad · Petrium Studio · Pre-Alpha</p>
+      <p class="mt-4 text-lg leading-relaxed">2D point-and-click tıbbi ve dedektiflik simülasyonu. Sınır karantina bölgesindeki laboratuvarda tarama doktorusun: belgeleri, tıbbi geçmişleri ve test sonuçlarını inceleyip gerçekten PO535-V’ye yakalanmış kişiyi maskelenmiş ya da yanlış pozitif belirtilerden ayırıp karantina ve tedavi tesisine kimin alınacağına karar verirsin. Vicdanın ile rejim arasında seçim yapman gerekir.</p>
       <p class="mt-4 text-sm"><b class="font-display text-plague">Rolüm: Game Designer ve Project Manager.</b> Kural sistemini, test limitlerini ve çekirdek mekanikleri tasarlıyor, projenin planını ve ekip koordinasyonunu yönetiyorum.</p>
       <button id="open-gdd" class="mt-6 px-5 py-3 bg-plague text-obs-950 font-display font-semibold hover:brightness-110 inline-flex items-center gap-2"><i data-lucide="file-text" class="w-4 h-4"></i>GDD &amp; Sistem Tasarımını Oku</button>
     </div>
@@ -158,7 +140,7 @@
   <div class="max-w-6xl mx-auto px-5 grid lg:grid-cols-[1fr_1.3fr] gap-12">
     <div>
       <h2 class="font-display text-3xl font-bold">Hakkımda</h2>
-      <p class="mt-4 text-ink/85 leading-relaxed max-w-prose">Muğla Sıtkı Koçman Üniversitesi Dijital Oyun Tasarımı bölümü öğrencisiyim. Oyun mekanikleri kurgulama, C# ile oyun içi sistem geliştirme ve 3D asset/modelleme süreçlerine odaklanıyorum. Teknik merakımı ve problem çözme yaklaşımımı lise döneminde okul birinciliği ve tescilli iki adet patent çalışmasıyla somutlaştırdım. Oyun döngüleri (game loops), seviye tasarımı ve 3D modelleme entegrasyonu alanlarında kendimi geliştirerek, yaratıcı fikirleri optimize edilmiş oynanabilir mekaniklere dönüştüren bir Game Designer / Developer adayıyım.</p>
+      <p class="mt-4 text-ink/85 leading-relaxed max-w-prose">Oyun geliştirme teknolojileri ve yazılım alanında problem çözme odaklı projelere ilgi duyuyorum. Lise döneminde teknik merakımı okul birinciliği ve iki tescilli patent çalışmasıyla somutlaştırdım. 7 yıllık lisanslı badminton geçmişimin kazandırdığı odaklanma, disiplin ve takım ruhunu yazılım süreçlerine taşımayı hedefliyorum.</p>
       <p class="mt-4 text-sm text-mute">Muğla Sıtkı Koçman Üniversitesi, Dijital Oyun Tasarımı · Muğla / Bodrum</p>
       <button id="open-cv" class="mt-6 px-5 py-3 border border-scan text-scan font-display font-semibold hover:bg-scan/10 inline-flex items-center gap-2"><i data-lucide="user" class="w-4 h-4"></i>Özgeçmişi gör</button>
     </div>
@@ -395,7 +377,9 @@ const models = [
   { title:'Yuvarlak yan sehpa', tool:'Blender', image:'assets/models/table.jpg',
     desc:'Yuvarlak tabla ve dışa doğru açılan ayaklar. Düz gri viewport görünümü.' },
   { title:'Hoparlör', tool:'Blender', image:'assets/models/speaker.jpg',
-    desc:'Ön yüzde üst hoparlör, orta yuva, büyük woofer ve köşe vidaları.' }
+    desc:'Ön yüzde üst hoparlör, orta yuva, büyük woofer ve köşe vidaları.' },
+  { title:'Oda sahnesi', tool:'Blender', image:'assets/models/room.jpg',
+    desc:'İzometrik bir oda: yastıklı yatak, iki komodin, masa lambası, gitar, hoparlör, yuvarlak sehpa, kitaplık, pencere ve çerçeveli tablo. Düz gri viewport görünümü.' }
 ];
 
 // --- Sunumlar (popup: slayt önizlemeleri + PPTX indirme) ---
@@ -512,10 +496,10 @@ const bodies = {
 
 /* GDD popup'ı */
 const loopSteps = [
-  'Başvuran laboratuvara girer. Tıbbi geçmişi, etnik kökeni, aile öyküsü, ilaçları ve beyanları incelenir.',
-  'Kısıtlı test seçimi: kaynak sınırı yüzünden her kişiye yalnızca belli sayıda test uygulanabilir.',
-  'Belirti ve yönerge karşılaştırması: sonuçlar her gün değişen yönergelerle çapraz kontrol edilir.',
-  'Karar (onay / ret): devlet baskısı ile vicdan arasında mühürlenir.'
+  '<b>Kabul ve dosya incelemesi:</b> Başvuran kabine girer. Kimlik, tıbbi geçmiş dosyası, kayıtlar ve beyanlar tutarsızlık için incelenir.',
+  '<b>Sınırlı test seçimi:</b> Kaynak kıtlığı yüzünden kişi başına sınırlı sayıda test yapılır; en değerli testleri seçmek gerekir.',
+  '<b>Belirti ve yönerge karşılaştırması:</b> Bulgular, her gün değişen devlet bültenleriyle karşılaştırılır; panik, alkol, ilaç gibi yanlış pozitif tetikleyicileri ayıklanır.',
+  '<b>Karar:</b> Enfekte onaylananlar karantina ve tedavi tesisine alınır, sağlam olanlar sınırda geri çevrilir. Karar, test kotasını ve anlatı bayraklarını etkiler.'
 ];
 const testRows = [
   ['Kan testi','Kullanılan ilaçlar, alkol seviyesi','Yüksek nabız, ciltte kızarıklık','Alkol ve antibiyotikler virüs belirtilerini taklit edebilir.'],
@@ -523,25 +507,42 @@ const testRows = [
   ['Nabız','Kalp ritmi, anlık nabız','Yüksek nabız','Sınır kapısındaki panik ve korku geçici taşikardiye yol açabilir.'],
   ['Göz kontrolü','Sklera ve damar incelemesi','Gözde kızarıklık','Uykusuzluk ve toz fırtınası gibi Frontier koşulları kızarıklık yapar.'],
   ['Cilt kontrolü','Cilt lezyonları, döküntü','Ciltte kızarıklık','Alerjik reaksiyonlar yönergelerde hastalık gibi gösterilebilir.'],
-  ['El kontrolü','Motor refleksler, tremor','Yüksek nabız, el titremesi','PO535-V gizli evrede motor nöronları hedeflediği için kritik.']
+  ['El kontrolü','Motor refleksler, tremor','Yüksek nabız, el titremesi','PO535-V gizli evrede motor nöronlarını hedeflediği için kritik.']
+];
+const team = [
+  ['Tolgahan Ay','Game Designer & Project Manager','Kural sistemleri, test kotası, tanı dengesi, çekirdek mekanikler, proje takibi ve sprint kilometre taşları.'],
+  ['Yavuz Yunusoğlu','Software Designer','Point-and-click mekanikleri, Unity sistem mimarisi, zaman/gün akışı, kayıt ve ScriptableObject veri hattı.'],
+  ['İliser Zehra Çabuk','Art Designer','2D dokunsal arayüz, tezgâh yerleşimi, ortam arka planları, retro tıbbi cihazlar, karakter ve belge sprite’ları.'],
+  ['Oğuz Tok','Narrative Designer','Senaryo, karakter diyalogları, ahlaki ikilemler, rejim yayınları, gazeteler ve dallanan anlatı sonları.']
+];
+const milestones = [
+  ['Milestone -3 · 9 Ekim','GDD ilk sürüm'],['Milestone -2 · 23 Ekim','Proje planı ve içerik gözden geçirme'],['Milestone -1 · 6 Kasım','GDD teslimi'],
+  ['Checkpoint 1 · 20 Kasım','Core loop ve gün ilerleyişi prototipi'],['Checkpoint 2 · 4 Aralık','Karakter scriptable’ları ve UI entegrasyonu'],['Final · 18–25 Aralık','Yayın cilası ve sistem dengesi']
 ];
 const gddHTML = () => `
-  <p class="text-sm text-ink/85 leading-relaxed max-w-prose">Hastalık: PO535-V (Paralysis Occulta), halk arasında “gizli felç”. Tema: Frontier.</p>
-  <p class="text-sm text-mute mt-2">Ekip: Yavuz Yunusoğlu (yazılım), Oğuz Tok (anlatı), İliser Zehra Çabuk (sanat). Durum: henüz oynanabilir sürüm yok.</p>
+  <p class="text-sm text-ink/85 leading-relaxed max-w-prose">PC için 2D point-and-click tıbbi ve dedektiflik simülasyonu. Tema: Frontier, retro-distopik karantina laboratuvarı. Sınırda kısıtlı testlerle salgını teşhis eder, gerçek PO535-V enfeksiyonlarını maskelenmiş veya yanlış pozitif belirtilerden ayırır ve vicdanın ile rejim arasında seçim yaparsın.</p>
+  <p class="text-sm text-mute mt-2">Durum: Pre-Alpha · GDD v0.4.1 (14.11.2026) · Petrium Studio. Henüz oynanabilir sürüm yok.</p>
+
+  <h4 class="font-display font-semibold mt-8">Ekip ve sorumluluklar</h4>
+  <div class="mt-3 grid sm:grid-cols-2 gap-px bg-obs-700 border border-obs-700 text-sm">${team.map(t => `<div class="bg-obs-800 p-4"><b class="font-display text-plague">${t[0]}</b><span class="text-mute"> · ${t[1]}</span><p class="mt-1 text-ink/85">${t[2]}</p></div>`).join('')}</div>
+
+  <h4 class="font-display font-semibold mt-8">Oyuncu ve dünya</h4>
+  <p class="text-sm text-ink/85 mt-2 max-w-prose">Oyuncu, büyük bir salgın sonrası kurulan karantina ve tedavi tesisinin girişindeki sınır triyaj laboratuvarında tarama doktorudur. Kimlikleri ve tıbbi dosyaları inceler, beyanları sorgular, seçili testleri yapar ve başvuranın gerçekten PO535-V’li olup olmadığına karar verir.</p>
+  <p class="text-sm text-ink/85 mt-2 max-w-prose">Resmen tesis tarafsız bir tedavi merkezidir. Gerçekte kıtlık ve yolsuzluk yüzünden rejim belirti kriterlerini sürekli değiştirir: muhalifleri, azınlıkları ve yoksulları dışarıda ölüme terk eder, sağlıklı rejim yandaşlarını içeri aldırmaya çalışır. Cihazlar bozulur, test kitleri kotalıdır, bültenler tıbbi gerekçe olmadan değişir.</p>
 
   <h4 class="font-display font-semibold mt-8">Oyuncu deneyimi</h4>
   <div class="mt-3 grid sm:grid-cols-3 gap-px bg-obs-700 border border-obs-700 text-sm">
-    <div class="bg-obs-800 p-4"><b class="font-display text-plague">Ahlaki baskı ve suçluluk</b><p class="mt-1 text-ink/85">Keyfi kurallar yüzünden masumları ölüme terk etmek ile kuralı çiğneyip hastalığı tesise sokmak arasındaki ikilem.</p></div>
-    <div class="bg-obs-800 p-4"><b class="font-display text-plague">Şüphe ve paranoya</b><p class="mt-1 text-ink/85">Devlet yönergelerine, başvuranların samimiyetine, hatta kendi test sonuçlarına bile tam güvenememek.</p></div>
-    <div class="bg-obs-800 p-4"><b class="font-display text-plague">Çaresizlik ve sorumluluk</b><p class="mt-1 text-ink/85">Kısıtlı bütçe ve bozulan cihazlarla, eksik bilgiyle hayat-memat kararları vermek.</p></div>
+    <div class="bg-obs-800 p-4"><b class="font-display text-plague">Ahlaki baskı ve suçluluk</b><p class="mt-1 text-ink/85">Gerçek hastaları dışarıda ölüme terk eden sahte direktiflere uymak ile emri çiğneyip çaresiz sağlam insanları geri çevirmek arasında kalmak.</p></div>
+    <div class="bg-obs-800 p-4"><b class="font-display text-plague">Şüphe ve paranoya</b><p class="mt-1 text-ink/85">Çelişen devlet fermanlarına, belirtisini saklayan ya da hasta taklidi yapan başvuranlara ve kusurlu test cihazlarına güvenememek.</p></div>
+    <div class="bg-obs-800 p-4"><b class="font-display text-plague">Ağır sorumluluk</b><p class="mt-1 text-ink/85">Günlük test kotası ve sınırlı koğuş kapasitesi altında geri dönüşü olmayan hayat-memat kararları vermek.</p></div>
   </div>
+  <p class="text-sm text-ink/85 mt-3 max-w-prose">Üç sütun: dedektif tanı bulmacası, akşam özetleri ve sabah bültenlerinde görülen somut sonuçlar, ve dallanan hizalanma (itaatkâr memur kalmak ya da tıp etiğini seçip yeraltı ağına sessizce yardım etmek).</p>
 
   <h4 class="font-display font-semibold mt-8">Core loop</h4>
   <ol class="mt-3 grid sm:grid-cols-2 gap-2 text-sm">${loopSteps.map((t, i) => `<li class="flex gap-3 border border-obs-700 bg-obs-800 p-3"><span class="font-mono text-plague">${i + 1}</span><span>${t}</span></li>`).join('')}</ol>
-  <p class="text-sm text-ink/85 mt-3 max-w-prose">Günün dış döngüsü: akşam kabul edilenlerle konuşma, ertesi sabah kararların televizyon haberlerindeki sonucu, ardından yeni yönergeler. Oyuncu zamanla itaatkâr memur kimliğini bırakıp devletin yönergelerinin yalan olduğunu fark eder ve taraf seçer.</p>
 
   <h4 class="font-display font-semibold mt-8">Test ve semptom sistemi</h4>
-  <p class="text-sm text-ink/85 mt-2 max-w-prose">Klinik belirtiler yapılabilen testlerle birebir eşleşmez. İlaç geçmişi, madde kullanımı ve psikolojik stres belirtileri maskeleyebilir ya da yanlış pozitif üretebilir. Kişi başına yapılabilecek test sayısı sınırlıdır.</p>
+  <p class="text-sm text-ink/85 mt-2 max-w-prose">Belirtiler testlerle doğrusal eşleşmez. İlaç geçmişi, kronik madde bağımlılığı, akut stres ve sınır koşulları gerçek enfeksiyonu maskeleyebilir ya da yanlış pozitif üretebilir.</p>
   <div class="mt-3 overflow-x-auto border border-obs-700">
     <table class="w-full text-sm text-left min-w-[640px]">
       <thead class="bg-obs-800 text-mute"><tr><th class="p-3 font-medium">Test</th><th class="p-3 font-medium">Ortaya çıkan veri</th><th class="p-3 font-medium">Tetiklenen belirti</th><th class="p-3 font-medium">Tasarım ve yanıltma notu</th></tr></thead>
@@ -549,25 +550,24 @@ const gddHTML = () => `
     </table>
   </div>
 
-  <h4 class="font-display font-semibold mt-8">Ahlaki çatışma</h4>
+  <h4 class="font-display font-semibold mt-8">Hedefler ve ilerleme</h4>
   <div class="mt-3 grid sm:grid-cols-2 gap-px bg-obs-700 border border-obs-700 text-sm">
-    <div class="bg-obs-800 p-4"><b class="font-display text-plague">Devlet yönergesi</b><p class="mt-1 text-ink/85">Çöken otoriter yönetim, bütçe açığını örtmek ve muhalifleri, istenmeyen toplulukları elemek için sahte belirti kuralları dayatıyor.</p></div>
-    <div class="bg-obs-800 p-4"><b class="font-display text-scan">Vicdani karar</b><p class="mt-1 text-ink/85">İpuçları akşam konuşmalarında ve muhalif yayınlarda. Oyuncu yönergelerin sahte olduğunu fark ettikçe kararları da değişir.</p></div>
+    <div class="bg-obs-800 p-4"><b class="font-display text-scan">Kısa vade</b><p class="mt-1 text-ink/85">Günlük test kotasını yönetmek, gerçek enfekte hastaları yanlış pozitiflerden ayırmak, vardiyayı idari ceza almadan bitirmek.</p></div>
+    <div class="bg-obs-800 p-4"><b class="font-display text-plague">Uzun vade</b><p class="mt-1 text-ink/85">Parçalı haber yayınları, gizli muhalif yazışmaları ve itiraflar üzerinden rejimin gizli gündemini çözüp birden fazla sondan birine ulaşmak.</p></div>
   </div>
 
-  <h4 class="font-display font-semibold mt-8">Kazanma, kaybetme ve sonlar</h4>
+  <h4 class="font-display font-semibold mt-8">Kazanma ve kaybetme</h4>
   <div class="mt-3 grid sm:grid-cols-2 gap-3 text-sm">
-    <div class="border border-scan/50 p-4"><b class="font-display text-scan">Kazanma</b><p class="mt-1 text-ink/85">Hastaların yarısından fazlasını (en az 7 kişi) içeri almak.</p></div>
-    <div class="border border-plague/50 p-4"><b class="font-display text-plague">Kaybetme</b><p class="mt-1 text-ink/85">Bu sayıya ulaşılmadan 16 kişilik kota dolarsa.</p></div>
-  </div>
-  <div class="mt-3 grid sm:grid-cols-3 gap-3 text-sm">
-    <div class="border border-obs-700 p-4"><b class="font-display">Sadakat</b><p class="mt-1 text-ink/85">Rejime bağlı kalmak.</p></div>
-    <div class="border border-obs-700 p-4"><b class="font-display text-scan">Muhalif devrim</b><p class="mt-1 text-ink/85">Taraf seçip gerçeklerin açığa çıkmasına katkıda bulunmak.</p></div>
-    <div class="border border-obs-700 p-4"><b class="font-display text-plague">İsyan / çöküş</b><p class="mt-1 text-ink/85">Düzenin ve hükümetin dağılması.</p></div>
+    <div class="border border-scan/50 p-4"><b class="font-display text-scan">Kazanma</b><p class="mt-1 text-ink/85">4 günde gelen 24 kişi içindeki 12 enfektenin en az 7’sini doğru teşhis edip içeri almak.</p></div>
+    <div class="border border-plague/50 p-4"><b class="font-display text-plague">Kaybetme</b><p class="mt-1 text-ink/85">Doğru teşhis edilip alınan hasta sayısının 7’nin altında kalması; tanınamayanlar dışarıda ölüme terk edilir.</p></div>
   </div>
 
-  <h4 class="font-display font-semibold mt-8">Görsel ve ses</h4>
-  <p class="text-sm text-ink/85 mt-2 max-w-prose">Loş renk paleti, retro-distopik tıbbi cihazlar ve aşınmış belge dokusu. Göz kontrolü gibi arayüz öğeleri, tezgâh başındaymış hissi için fiziksel düğme ve kart olarak tasarlandı. Ses; floresan uğultusu, nabız sesleri, bozulan cihaz uyarıları ve boğuk devlet duyurularından oluşuyor, melodik müzik yok.</p>`;
+  <h4 class="font-display font-semibold mt-8">Yapım takvimi</h4>
+  <p class="text-sm text-ink/85 mt-2 max-w-prose">Üretim, 23 Ekim – 25 Aralık arasında beş aşamaya bölündü ve her kilometre taşı Go / No-Go kapılarıyla doğrulanıyor.</p>
+  <ul class="mt-3 grid sm:grid-cols-2 gap-2 text-sm">${milestones.map(m => `<li class="border border-obs-700 bg-obs-800 p-3"><span class="font-mono text-scan">${m[0]}</span><br>${m[1]}</li>`).join('')}</ul>
+
+  <h4 class="font-display font-semibold mt-8">Görsel, ses ve ilham</h4>
+  <p class="text-sm text-ink/85 mt-2 max-w-prose">Soluk, düşük doygunluklu palet; sürüklenen kâğıt dosyalar, retro analog düğmeler ve Göz Kontrolü gibi mekanik cihazlarla dokunsal bir tezgâh. Karakter portreleri el çizimi hissinde 2D bust sprite’ları olarak hazırlanıyor. Ses; floresan uğultusu, düğme tıkırtıları, nefes ve nabız sesleri ve bozuk anons sistemlerinden oluşuyor, melodik müzik yok. Tezgâh ve dayatılan kural mantığı için Papers, Please (Lucas Pope, 2013) referans alındı; bürokratik pasaport kontrolü burada tıbbi dedektiflik bulmacasına çevrildi.</p>`;
 
 /* Özgeçmiş popup'ı (teknik seviyeler PDF'te, burada tekrarlanmıyor) */
 const cvHTML = () => `
@@ -636,30 +636,13 @@ $('dt-body').addEventListener('click', e => {
   navigator.clipboard.writeText($(b.dataset.src).textContent.trim()).then(() => { b.textContent = 'Kopyalandı'; setTimeout(() => b.textContent = 'Kopyala', 1500); });
 });
 
-$('open-gdd').addEventListener('click', () => openStatic('Project PM535-T: Tasarım Analizi', 'Game Design Document v0.y.z · Petrium Studio · Yazan: Tolgahan Ay', gddHTML()));
+$('open-gdd').addEventListener('click', () => openStatic('Project PO535-T: Tasarım Analizi', 'Game Design Document v0.4.1 · Petrium Studio · Yazan: Tolgahan Ay', gddHTML()));
 $('open-cv').addEventListener('click', () => openStatic('Özgeçmiş', 'Dijital Oyun Tasarımı Öğrencisi & Yazılım Geliştirici Adayı · Muğla / Bodrum', cvHTML()));
 
 /* Teaser tam ekran: kontroller yalnızca tam ekranda görünür */
 const sv = $('sp-video');
 $('sp-fs').addEventListener('click', () => (sv.requestFullscreen || sv.webkitRequestFullscreen).call(sv));
 document.addEventListener('fullscreenchange', () => { sv.controls = document.fullscreenElement === sv; });
-
-/* ============ Hero mini demo: dosya döngüsü ============ */
-const files = [
-  { id:'#0417', name:'M. Kaya, 34', blood:'Negatif', urine:'Kahverengi, kanlı', pulse:'Düzensiz', note:'Genelge 12: “Kanda iz yoksa kabul edilir.” Tek test yeterli mi?' },
-  { id:'#0418', name:'A. Demir, 52', blood:'Pozitif', urine:'Normal', pulse:'Normal', note:'Hasta ilaç kullanıyor; yan etki enfeksiyon oranını yükseltmiş olabilir.' },
-  { id:'#0419', name:'S. Aydın, 27', blood:'Negatif', urine:'Normal', pulse:'Normal', note:'Genelge 13: “Bu mahalleden gelenler şüpheli.” Test sonuçları temiz.' }
-];
-let fi = 0;
-function showFile() {
-  const f = files[fi % files.length];
-  $('d-id').textContent = 'DOSYA ' + f.id; $('d-name').textContent = f.name; $('d-blood').textContent = f.blood;
-  $('d-urine').textContent = f.urine; $('d-pulse').textContent = f.pulse; $('d-quota').textContent = '2 / 3'; $('d-note').textContent = f.note;
-}
-document.querySelectorAll('[data-act]').forEach(b => b.addEventListener('click', () => {
-  $('d-result').textContent = (b.dataset.act === 'ok' ? 'Onaylandı.' : 'Reddedildi.') + ' Sonuç yarın sabah haberlerde.';
-  fi++; setTimeout(showFile, 900);
-}));
 
 /* ============ Başlat ============ */
 renderWorks();
