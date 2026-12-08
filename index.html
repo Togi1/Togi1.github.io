@@ -6,54 +6,53 @@
 <title>Tolgahan Ay — Game Developer & Systems Designer</title>
 <meta name="description" content="C# ve Unity odaklı mekanik geliştirme, distopik simülasyon sistemleri ve veri odaklı oyun mimarileri.">
 
-<!-- Fontlar: Chakra Petch (başlık), IBM Plex Sans (gövde), IBM Plex Mono (teknik etiket) -->
+<!-- Fontlar: Bricolage Grotesque (başlık), Inter (gövde), JetBrains Mono (teknik etiket) -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
 
 <!-- Tailwind (CDN) + Lucide (CDN; marka ikonları için sürüm sabit) -->
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://unpkg.com/lucide@0.469.0"></script>
 <script>
-  // Obsidyen palet: katman farkı renkle değil, ton ile verilir
+  // Sıcak açık palet: katman farkı ton ile verilir (obs-* adları eski temadan kaldı)
   tailwind.config = { theme: { extend: {
-    colors: { obs:{950:'#07080b',900:'#0d0f14',800:'#141720',700:'#1e222d'}, ink:'#dde3ec', mute:'#8a93a3',
-              plague:'#ff3b6b', scan:'#4fd8ff' },
-    fontFamily: { display:['"Chakra Petch"','sans-serif'], sans:['"IBM Plex Sans"','sans-serif'], mono:['"IBM Plex Mono"','monospace'] }
+    colors: { obs:{950:'#f6f3ee',900:'#ffffff',800:'#f0ece4',700:'#ddd6ca'}, ink:'#1c1b19', mute:'#6b675f',
+              plague:'#c2410c', scan:'#0b6e80' },
+    fontFamily: { display:['"Bricolage Grotesque"','sans-serif'], sans:['Inter','sans-serif'], mono:['"JetBrains Mono"','monospace'] }
   }}};
 </script>
 
 <style>
   html{scroll-behavior:smooth}
   section[id]{scroll-margin-top:56px}
-  body{background:#07080b;color:#dde3ec}
-  /* İnce scanline dokusu: yalnızca hero arka planında */
-  .scanlines{background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 4px)}
-  :focus-visible{outline:2px solid #4fd8ff;outline-offset:3px}
+  body{background:#f6f3ee;color:#1c1b19}
+  /* Hero arka planı: ince nokta ızgarası */
+  .dots{background-image:radial-gradient(#d9d1c3 1px,transparent 1px);background-size:22px 22px;mask-image:linear-gradient(180deg,#000 30%,transparent)}
+  :focus-visible{outline:2px solid #0b6e80;outline-offset:3px}
   /* Video bulunamazsa yer tutucu yazı görünür (.vid-box kapsayıcısına .missing eklenir) */
   .fb{display:none}
   .missing .fb{display:grid}
   .missing video{display:none}
   /* <dialog>: Esc ve odak tuzağı tarayıcıdan gelir */
   dialog{background:transparent;border:0;padding:0;max-width:100vw;max-height:100vh;color:inherit}
-  dialog::backdrop{background:rgba(4,5,8,.88);backdrop-filter:blur(6px)}
+  dialog::backdrop{background:rgba(28,27,25,.62);backdrop-filter:blur(5px)}
   dialog[open]{animation:pop .2s ease-out}
   @keyframes pop{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:none}}
-  /* Hero'nun tek hareketi: dosya tarama çizgisi */
-  .scan-line{position:absolute;left:0;right:0;height:2px;background:#4fd8ff;box-shadow:0 0 18px #4fd8ff;animation:scan 4.5s linear infinite}
-  @keyframes scan{0%{top:0;opacity:0}8%{opacity:.9}92%{opacity:.9}100%{top:100%;opacity:0}}
   @media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+  .role-link{padding:.25rem .65rem;border:1px solid #ddd6ca;background:#f6f3ee;cursor:pointer}.role-link:hover{border-color:#0b6e80;color:#0b6e80}
+  .card{transition:transform .15s,box-shadow .15s}.card:hover{transform:translateY(-3px);box-shadow:0 10px 24px -12px rgba(28,27,25,.35)}
   /* Kod renklendirme */
-  .tk-k{color:#ff7ab2}.tk-t{color:#4fd8ff}.tk-s{color:#ffd479}.tk-c{color:#6c7686;font-style:italic}.tk-n{color:#b9a6ff}.tk-a{color:#7fe3b0}
+  .tk-k{color:#b4236b}.tk-t{color:#0b6e80}.tk-s{color:#8a5a00}.tk-c{color:#8a867d;font-style:italic}.tk-n{color:#5b43b5}.tk-a{color:#1c7a4a}
   /* Karşılaştırma kaydırıcısı: alttaki katman işlenmiş, üstteki orijinal; --p kaydırıcı konumu */
-  .cmp{position:relative;overflow:hidden;background:#0d0f14;user-select:none}
+  .cmp{position:relative;overflow:hidden;background:#fff;user-select:none}
   .cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
   .cmp .ov{clip-path:inset(0 calc(100% - var(--p,50%)) 0 0)}
-  .cmp .bar{position:absolute;top:0;bottom:0;left:var(--p,50%);width:2px;margin-left:-1px;background:#4fd8ff;box-shadow:0 0 12px rgba(79,216,255,.55);pointer-events:none}
-  .cmp .knob{position:absolute;top:50%;left:var(--p,50%);width:36px;height:36px;margin:-18px 0 0 -18px;border-radius:50%;background:#07080b;border:2px solid #4fd8ff;display:grid;place-items:center;pointer-events:none}
+  .cmp .bar{position:absolute;top:0;bottom:0;left:var(--p,50%);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 0 1px rgba(28,27,25,.25),0 0 10px rgba(28,27,25,.3);pointer-events:none}
+  .cmp .knob{color:#1c1b19;position:absolute;top:50%;left:var(--p,50%);width:36px;height:36px;margin:-18px 0 0 -18px;border-radius:50%;background:#fff;border:2px solid #1c1b19;display:grid;place-items:center;pointer-events:none}
   .cmp input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;z-index:2;touch-action:pan-y}
   .cmp input:focus-visible ~ .knob{outline:2px solid #fff;outline-offset:3px}
-  .cmp .tag{position:absolute;bottom:8px;padding:2px 8px;font:500 12px/1.5 "IBM Plex Sans",sans-serif;background:rgba(7,8,11,.78);color:#dde3ec;pointer-events:none}
+  .cmp .tag{position:absolute;bottom:8px;padding:2px 8px;font:500 12px/1.5 Inter,sans-serif;background:rgba(28,27,25,.8);color:#fff;pointer-events:none}
 </style>
 </head>
 
@@ -62,7 +61,7 @@
 <!-- ================= NAV ================= -->
 <header class="fixed top-0 inset-x-0 z-40 bg-obs-950/80 backdrop-blur border-b border-obs-700">
   <nav class="max-w-6xl mx-auto px-5 h-14 flex items-center justify-between">
-    <a href="#top" class="font-display font-semibold tracking-wide">T. Ay</a>
+    <a href="#top" class="font-display font-bold tracking-tight text-lg whitespace-nowrap"><span class="sm:hidden">T. Ay</span><span class="hidden sm:inline">Tolgahan Ay</span></a>
     <ul class="flex gap-5 sm:gap-6 text-sm text-mute">
       <li><a class="hover:text-ink" href="#spotlight">Öne çıkan</a></li>
       <li><a class="hover:text-ink" href="#works">Çalışmalar</a></li>
@@ -75,19 +74,19 @@
 <main id="top">
 
 <!-- ================= HERO ================= -->
-<section class="relative pt-32 pb-20 overflow-hidden">
-  <div class="scanlines absolute inset-0 pointer-events-none"></div>
-  <div class="max-w-6xl mx-auto px-5 relative">
+<section class="relative pt-28 pb-12 overflow-hidden">
+  <div class="dots absolute inset-0 pointer-events-none"></div>
+  <div class="max-w-6xl mx-auto px-5 relative grid md:grid-cols-[1fr_auto] gap-10 items-center">
     <div>
-      <p class="font-mono text-sm text-scan mb-4">Unity · C# · Sistem Tasarımı</p>
-      <h1 class="font-display font-bold text-5xl sm:text-6xl leading-[1.02] tracking-tight">Tolgahan Ay</h1>
+      <p class="font-mono text-sm text-scan mb-4">Unity · C# · Sistem Tasarımı · 3D Animasyon</p>
+      <h1 class="font-display font-bold text-5xl sm:text-7xl leading-[1.02] tracking-tight">Tolgahan Ay</h1>
       <p class="font-display text-xl sm:text-2xl text-mute mt-2">Game Developer &amp; Systems Designer</p>
       <p class="mt-6 max-w-xl text-lg leading-relaxed text-ink/90">
         C# ve Unity odaklı mekanik geliştirme, distopik simülasyon sistemleri ve veri odaklı oyun mimarileri.
       </p>
       <div class="mt-8 flex flex-wrap gap-3">
         <a href="#spotlight" class="px-5 py-3 bg-plague text-obs-950 font-display font-semibold rounded-sm hover:brightness-110">Öne Çıkan Projeyi İncele</a>
-        <a href="#works" class="px-5 py-3 border border-scan text-scan font-display font-semibold rounded-sm hover:bg-scan/10">Tamamlanan Projeler</a>
+        <a href="#works" class="px-5 py-3 border border-ink text-ink font-display font-semibold rounded-sm hover:bg-ink hover:text-obs-950">Tamamlanan Projeler</a>
         <a href="assets/Tolgahan-Ay-CV.pdf" download class="px-5 py-3 border border-obs-700 text-ink font-display font-semibold rounded-sm hover:border-mute inline-flex items-center gap-2"><i data-lucide="download" class="w-4 h-4"></i>CV İndir</a>
       </div>
       <div class="mt-6 flex gap-4 text-mute">
@@ -97,7 +96,40 @@
         <a href="mailto:tolgahan.ay@outlook.com" aria-label="E-posta" class="hover:text-ink"><i data-lucide="mail"></i></a>
       </div>
     </div>
+    <img src="assets/photo.jpg" alt="Tolgahan Ay" class="hidden md:block w-56 h-56 object-cover object-[50%_25%] rounded-md border border-obs-700">
+  </div>
 
+  <!-- Rollerim: her rol, o rolde yer aldığım oyunlara kısayol -->
+  <div class="max-w-6xl mx-auto px-5 relative mt-14">
+    <p class="font-mono text-xs uppercase tracking-widest text-mute">Rollerim ve oyunlar</p>
+    <div class="mt-4 grid sm:grid-cols-2 lg:grid-cols-4 gap-px bg-obs-700 border border-obs-700">
+      <div class="bg-obs-900 p-5">
+        <h3 class="font-display font-semibold text-lg">Game Designer</h3>
+        <p class="text-sm text-mute mt-1">Kural sistemleri, çekirdek mekanikler, denge.</p>
+        <div class="mt-4 flex flex-wrap gap-2 text-sm">
+          <button data-gdd class="role-link">Project PO535-T</button><button data-open="3" class="role-link">Manisa 2077</button>
+        </div>
+      </div>
+      <div class="bg-obs-900 p-5">
+        <h3 class="font-display font-semibold text-lg">Project Manager</h3>
+        <p class="text-sm text-mute mt-1">Plan, kilometre taşları, dört kişilik ekip koordinasyonu.</p>
+        <div class="mt-4 flex flex-wrap gap-2 text-sm"><button data-gdd class="role-link">Project PO535-T</button></div>
+      </div>
+      <div class="bg-obs-900 p-5">
+        <h3 class="font-display font-semibold text-lg">3D Animasyon</h3>
+        <p class="text-sm text-mute mt-1">Karakter ve düşman animasyonları, game jam takımlarında.</p>
+        <div class="mt-4 flex flex-wrap gap-2 text-sm">
+          <button data-open="2" class="role-link">Harmonia'nın Laneti</button><button data-open="4" class="role-link">ComboDuck</button>
+        </div>
+      </div>
+      <div class="bg-obs-900 p-5">
+        <h3 class="font-display font-semibold text-lg">Unity / C# Geliştirici</h3>
+        <p class="text-sm text-mute mt-1">Tek başıma, yaklaşık üçer günde tamamlanan oyunlar.</p>
+        <div class="mt-4 flex flex-wrap gap-2 text-sm">
+          <button data-open="0" class="role-link">Pixel Angler</button><button data-open="1" class="role-link">3D Dart</button>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -128,7 +160,7 @@
 <section id="works" class="py-20 border-t border-obs-700">
   <div class="max-w-6xl mx-auto px-5">
     <h2 class="font-display text-3xl font-bold">Çalışmalar</h2>
-    <p class="text-mute mt-2">Bir karta tıklayınca ayrıntıları açılır.</p>
+    <p class="text-mute mt-2 max-w-xl">Ders projeleri, game jam oyunları, tasarım ve modelleme çalışmaları. Bir karta tıklayınca ayrıntıları açılır.</p>
     <!-- Sekmeler ve kartlar aşağıdaki JS'te üretilir -->
     <div id="tabs" role="tablist" aria-label="Çalışma kategorileri" class="mt-8 flex gap-7 overflow-x-auto border-b border-obs-700"></div>
     <div id="works-grid" role="tabpanel" class="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
@@ -184,7 +216,7 @@
 </main>
 
 <footer class="py-8 px-5 text-center text-xs text-mute border-t border-obs-700">
-  <p class="max-w-2xl mx-auto leading-relaxed">Bu sitedeki tüm projeler ders kapsamında yapılan çalışmalardır ve ticari amaç içermemektedir.</p>
+  <p class="max-w-2xl mx-auto leading-relaxed">Bu sitedeki tüm projeler ders veya game jam kapsamında yapılan çalışmalardır ve ticari amaç içermemektedir.</p>
   <p class="mt-2">© <span id="year"></span> Tolgahan Ay</p>
 </footer>
 
@@ -329,7 +361,7 @@ $('year').textContent = new Date().getFullYear();
 
 // --- Projeler (kart: sessiz döngülü video, popup: kontrollü video + künye + case study + kod) ---
 const projects = [
-  { title:'Pixel Angler', sub:'2D balık tutma ve ekonomi oyunu · Unity', video:'assets/gameplay.mp4',
+  { role:'Solo geliştirici', title:'Pixel Angler', sub:'2D balık tutma ve ekonomi oyunu · Unity', video:'assets/gameplay.mp4',
     rows:[['Motor','Unity 2D, C#'],['Süreç','Tek başıma, yaklaşık 3 günde geliştirdim'],['Görsel','Oyundaki tüm çizimler bana ait'],
           ['Sistemler','Olta atma, ısırma bekleme, yakalama mini oyunu, envanter, dükkan'],['Teknikler','ScriptableObject, Coroutine, Rigidbody2D, TextMeshPro, PlayerPrefs']],
     caseTitle:'Case study: veri odaklı balık havuzu',
@@ -338,7 +370,7 @@ const projects = [
       'Aynı veri mini oyunu da besliyor: balığın <code class="font-mono text-scan">catchDifficulty</code> değeri hareket hızını çarpıyor ve satış fiyatı <code class="font-mono text-scan">GetDynamicPrice()</code> ile aynı zorluktan türüyor. Zorluk, ödül ve nadirlik tek bir veri kaynağından dengeleniyor. Dükkandaki yükseltmeler her alımda üstel maliyet artışıyla (×1.5) ilerliyor.'],
     next:'Bir sonraki iterasyonda planım: <code class="font-mono">FindFirstObjectByType</code> çağrılarını event\'lere taşımak ve çanta için tek bir envanter listesi kullanmak.',
     code:'code-src', codeTitle:'FishData.cs + Bobber.cs' },
-  { title:'3D Dart', sub:'Fizik tabanlı 3D dart oyunu · Unity', video:'assets/dart-gameplay.mp4',
+  { role:'Solo geliştirici', title:'3D Dart', sub:'Fizik tabanlı 3D dart oyunu · Unity', video:'assets/dart-gameplay.mp4',
     rows:[['Motor','Unity 3D, C#'],['Süreç','Tek başıma, yaklaşık 3 günde geliştirdim'],
           ['Sistemler','Kaydırarak fırlatma, fizik tabanlı uçuş, sekme/saplanma, puan bölgeleri, takip kamerası, menü'],
           ['Teknikler','Rigidbody, ForceMode.Impulse, Collision, tag kontrolü, AudioSource, prefab efektleri']],
@@ -347,7 +379,19 @@ const projects = [
       'Oyuncu fareyi basılı tutup bırakıyor; <code class="font-mono text-scan">DartFirlatma</code> basma ve bırakma noktaları arasındaki farkı alıp <code class="font-mono text-scan">firlatmaGucu</code> ile ölçekliyor, sabit bir ileri kuvvetle birleştirip tek bir impuls olarak uyguluyor. Kaydırmanın yönü ve uzunluğu atışın yönünü ve gücünü belirliyor. Uçuşta dart\'ın ucu her kare hız vektörüne dönüyor, böylece hareket inandırıcı görünüyor.',
       'Çarpışmada atışın sonucu hem fiziğe hem şansa bağlı: dart hızlı düşüyorsa ya da <code class="font-mono text-scan">sekmeSansi</code> zarı tutarsa sekiyor, aksi halde tahtaya saplanıp vurulan bölgenin puanını ekliyor. Tüm değerler inspector\'dan ayarlanabiliyor, yani oyun hissi kod değiştirmeden dengeleniyor.'],
     next:'Bir sonraki iterasyonda planım: string tabanlı <code class="font-mono">Invoke</code> çağrılarını coroutine\'e, <code class="font-mono">FindFirstObjectByType</code> çağrılarını event\'e çevirmek.',
-    code:'code-src-dart', codeTitle:'DartFirlatma.cs' }
+    code:'code-src-dart', codeTitle:'DartFirlatma.cs' },
+  { role:'3D animasyon', title:'Harmonia\'nın Laneti', sub:'48 saatlik game jam · 3D animasyon', video:'assets/harmonianin-laneti.mp4',
+    rows:[['Etkinlik','48 saatlik game jam'],['Rolüm','3D animasyon (karakter ve düşman animasyonları)'],
+          ['Karakter','Ana karakter: idle, run, attack1, attack2, getitem, kick, dash'],
+          ['Düşmanlar','İskelet (walk, run, attack), pelerinli iskelet (run, attack1, attack2), golem (walk, attack), kardan adam (idle)']],
+    itch:'https://yavuzyunusoglu.itch.io/harmoniann-laneti' },
+  { role:'Game Designer', title:'Manisa 2077', sub:'EGEKAF 2024 game jam · Game Designer', image:'assets/manisa2077.jpg',
+    rows:[['Etkinlik','EGEKAF 2024 game jam'],['Rolüm','Game Designer']],
+    itch:'https://yavuzyunusoglu.itch.io/manisa-2077' },
+  { role:'3D animasyon', title:'ComboDuck', sub:'27 saatlik game jam · 3D animasyon', video:'assets/comboduck.mp4',
+    rows:[['Etkinlik','27 saatlik game jam'],['Rolüm','3D animasyon'],
+          ['Yaptıklarım','Karakterin tüm animasyonları ve 4 farklı düşmanın animasyonları']],
+    itch:'https://itch.io/jam/antsjam-40/rate/5499797' }
 ];
 
 // --- Tasarım: fotoğraf manipülasyonları (r = en/boy oranı) ---
@@ -424,6 +468,7 @@ document.addEventListener('error', e => {
 /* ============ Çalışmalar: sekmeler + kartlar ============ */
 let activeCat = 'projects';
 function thumb(cat, m) {
+  if (cat === 'projects' && m.image) return `<img src="${m.image}" alt="" loading="lazy" class="w-full h-full object-cover">`;
   if (cat === 'projects')
     return `<div class="vid-box relative w-full h-full"><video muted loop playsinline preload="none" data-src="${m.video}" class="w-full h-full object-cover"></video><p class="fb absolute inset-0 place-items-center text-mute text-xs font-mono text-center p-3">${m.video} bekleniyor</p></div>`;
   const src = cat === 'design' ? m.e : cat === 'models' ? m.image : m.thumb;
@@ -436,7 +481,7 @@ function renderWorks() {
     const sub = subOf(activeCat, m);
     return `<button class="card text-left bg-obs-900 border border-obs-700 hover:border-mute" data-i="${i}">
       <div class="aspect-[4/3] bg-obs-950 overflow-hidden">${thumb(activeCat, m)}</div>
-      <div class="p-4"><h3 class="font-display font-semibold">${m.title}</h3>${sub ? `<p class="text-xs text-mute mt-1">${sub}</p>` : ''}</div>
+      <div class="p-4"><h3 class="font-display font-semibold">${m.title}</h3>${sub ? `<p class="text-xs text-mute mt-1">${sub}</p>` : ''}${m.role ? `<p class="mt-3 inline-block font-mono text-[11px] text-scan border border-scan/40 px-2 py-0.5">${m.role}</p>` : ''}</div>
     </button>`;
   }).join('');
   watchVideos($('works-grid'));
@@ -456,28 +501,31 @@ const btn = 'px-5 py-3 border border-obs-700 font-display font-semibold hover:bo
 
 const bodies = {
   projects: m => `
-    <div class="vid-box relative aspect-video bg-obs-950 border border-obs-700">
+    ${m.image ? `<img src="${m.image}" alt="${m.title}" class="block w-full max-h-[60vh] object-contain bg-obs-950 border border-obs-700">` : `<div class="vid-box relative aspect-video bg-obs-950 border border-obs-700">
       <video src="${m.video}" controls loop playsinline muted autoplay class="w-full h-full"></video>
       <p class="fb absolute inset-0 place-items-center text-mute text-sm font-mono text-center p-4">${m.video} bekleniyor</p>
-    </div>
+    </div>`}
     <div class="mt-6">${dl(m.rows)}</div>
-    <h4 class="font-display font-semibold mt-6">${m.caseTitle}</h4>
+    ${m.caseTitle ? `<h4 class="font-display font-semibold mt-6">${m.caseTitle}</h4>
     ${m.paras.map(p => `<p class="text-sm text-ink/85 mt-2 leading-relaxed max-w-prose">${p}</p>`).join('')}
-    <p class="text-sm text-mute mt-3 leading-relaxed max-w-prose">${m.next}</p>
-    <details class="mt-6 border border-obs-700">
+    <p class="text-sm text-mute mt-3 leading-relaxed max-w-prose">${m.next}</p>` : ''}
+    ${m.code ? `<details class="mt-6 border border-obs-700">
       <summary class="cursor-pointer p-3 flex items-center justify-between font-display font-semibold">
         <span>Kaynak kod · <span class="font-mono text-xs text-mute">${m.codeTitle}</span></span>
         <button type="button" class="copy-code px-3 py-1 border border-obs-700 hover:border-mute text-sm font-sans font-normal" data-src="${m.code}">Kopyala</button>
       </summary>
       <pre class="overflow-auto p-4 text-[13px] leading-relaxed font-mono border-t border-obs-700"><code>${highlight($(m.code).textContent.trim())}</code></pre>
     </details>
-    <a href="https://github.com/Togi1" target="_blank" rel="noopener" class="mt-5 text-sm text-scan hover:underline inline-flex items-center gap-2"><i data-lucide="github" class="w-4 h-4"></i>Tüm kodlar GitHub'da</a>`,
+    <a href="https://github.com/Togi1" target="_blank" rel="noopener" class="mt-5 text-sm text-scan hover:underline inline-flex items-center gap-2"><i data-lucide="github" class="w-4 h-4"></i>Tüm kodlar GitHub'da</a>` : ''}
+    ${m.itch !== undefined ? (m.itch
+      ? `<a href="${m.itch}" target="_blank" rel="noopener" class="${btn} mt-6"><i data-lucide="download" class="w-4 h-4"></i>itch.io'dan indir</a>`
+      : `<p class="mt-6 text-sm text-mute font-mono">itch.io indirme bağlantısı yakında eklenecek.</p>`) : ''}`,
 
   design: m => `
     <div class="cmp border border-obs-700 mx-auto" style="aspect-ratio:${m.r};width:min(100%,calc(64vh * ${ratio(m.r)}));--p:50%">
       <img src="${m.e}" alt="İşlenmiş: ${m.title}" draggable="false">
       <img class="ov" src="${m.o}" alt="Orijinal: ${m.title}" draggable="false">
-      <span class="tag" style="left:8px">Orijinal</span><span class="tag" style="right:8px;color:#4fd8ff">İşlenmiş</span>
+      <span class="tag" style="left:8px">Orijinal</span><span class="tag" style="right:8px">İşlenmiş</span>
       <input type="range" min="0" max="100" value="50" aria-label="${m.title}: orijinal ve işlenmiş görseli karşılaştır">
       <span class="bar"></span><span class="knob"><i data-lucide="chevrons-left-right" class="w-4 h-4 text-scan"></i></span>
     </div>
@@ -643,6 +691,10 @@ $('open-cv').addEventListener('click', () => openStatic('Özgeçmiş', 'Dijital 
 const sv = $('sp-video');
 $('sp-fs').addEventListener('click', () => (sv.requestFullscreen || sv.webkitRequestFullscreen).call(sv));
 document.addEventListener('fullscreenchange', () => { sv.controls = document.fullscreenElement === sv; });
+
+/* Rol kartlarındaki kısayollar */
+document.querySelectorAll('[data-open]').forEach(b => b.addEventListener('click', () => { activeCat = 'projects'; renderWorks(); openItem('projects', +b.dataset.open); }));
+document.querySelectorAll('[data-gdd]').forEach(b => b.addEventListener('click', () => $('open-gdd').click()));
 
 /* ============ Başlat ============ */
 renderWorks();
